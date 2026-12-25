@@ -13,9 +13,19 @@
       key: 'style',
       legend: 'Style',
       choices: [
-        ['marquee', 'Marquee', 'Dark and gold'],
-        ['playbill', 'Playbill', 'Cream and classic'],
-        ['matinee', 'Matinee', 'Light and modern']
+        ['marquee', 'Marquee', 'Gold and aubergine'],
+        ['velvet', 'Velvet', 'Curtain red, italic'],
+        ['deco', 'Deco', 'Brass and ink green'],
+        ['spotlight', 'Spotlight', 'Midnight blue']
+      ]
+    },
+    {
+      key: 'mode',
+      legend: 'Light or dark',
+      choices: [
+        ['auto', 'Match device'],
+        ['light', 'Light'],
+        ['dark', 'Dark']
       ]
     },
     {
@@ -52,6 +62,7 @@
   function defaults() {
     return {
       style: 'marquee',
+      mode: 'auto',
       text: 'md',
       contrast: prefers('(prefers-contrast: more)') ? 'high' : 'standard',
       font: 'off',
@@ -91,28 +102,46 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
 
+  // "Match device" follows the system setting; the stylesheet only reads data-theme.
+  function theme() {
+    if (state.mode === 'light' || state.mode === 'dark') return state.mode;
+    return prefers('(prefers-color-scheme: light)') ? 'light' : 'dark';
+  }
+
   function apply() {
     Object.keys(state).forEach(function (key) {
       root.setAttribute('data-' + key, state[key]);
     });
+    root.setAttribute('data-theme', theme());
   }
 
   var state = load();
 
-  // A link like ?style=playbill opens the site in that look (for sharing options).
+  // A link like ?style=velvet&mode=light opens the site that way (for sharing options).
   try {
     var params = new URLSearchParams(window.location.search);
-    var wanted = params.get('style');
-    if (valid('style', wanted)) {
-      state.style = wanted;
+    var changed = false;
+    ['style', 'mode'].forEach(function (key) {
+      var wanted = params.get(key);
+      if (valid(key, wanted)) {
+        state[key] = wanted;
+        params.delete(key);
+        changed = true;
+      }
+    });
+    if (changed) {
       save();
-      params.delete('style');
       var rest = params.toString();
       window.history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
     }
   } catch (e) { /* ignore */ }
 
   apply();
+
+  // Keep "Match device" in step if the system switches while the page is open.
+  try {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', apply);
+  } catch (e) { /* older browsers: picked up on next page load */ }
 
   // ---------- Panel ----------
 
@@ -248,13 +277,16 @@
       });
     });
 
-    // Footer links: switch look in place; the href still works as a shareable link.
-    Array.prototype.forEach.call(document.querySelectorAll('a[data-set-style]'), function (link) {
-      link.addEventListener('click', function (event) {
-        var value = link.getAttribute('data-set-style');
-        if (!valid('style', value)) return;
-        event.preventDefault();
-        set('style', value, 'Style: ' + link.textContent);
+    // Footer links: switch in place; the href still works as a shareable link.
+    [['style', 'Style'], ['mode', 'Light or dark']].forEach(function (pair) {
+      var attr = 'data-set-' + pair[0];
+      Array.prototype.forEach.call(document.querySelectorAll('a[' + attr + ']'), function (link) {
+        link.addEventListener('click', function (event) {
+          var value = link.getAttribute(attr);
+          if (!valid(pair[0], value)) return;
+          event.preventDefault();
+          set(pair[0], value, pair[1] + ': ' + link.textContent);
+        });
       });
     });
   }

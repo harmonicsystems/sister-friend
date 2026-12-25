@@ -1,19 +1,41 @@
 /* Sister Friend Productions — mock-up styles
-   Three looks (data-style on <html>): marquee, playbill, matinee.
+   Four looks in the Marquee family (data-style on <html>): marquee, velvet, deco,
+   spotlight. Each has a light and a dark palette (data-theme, resolved by site.js
+   from the visitor's Light / Dark / Match device choice).
    Display options (also on <html>): data-text, data-contrast, data-font,
    data-links, data-motion. All sizes are in rem so text size scales everything. */
 
-/* ---------- Looks ---------- */
+/* ---------- Marquee: shape, type and dark palette (also the no-JS default) ---------- */
 
-html,
-html[data-style="marquee"] {
+html {
   color-scheme: dark;
+
+  --font-display: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --h-weight: 400;
+  --h-style: normal;
+  --h-track: 0.01em;
+  --h-transform: none;
+  --h1-size: clamp(2.3rem, 1.5rem + 4vw, 4.25rem);
+
+  --radius: 2px;
+  --btn-radius: 2px;
+  --btn-bg: transparent;
+  --btn-text: var(--accent);
+  --btn-transform: none;
+  --btn-track: 0;
+  --card-border: 1px solid var(--rule);
+  --card-shadow: none;
+  --header-rule: 1px solid var(--rule);
+  --hero-glow: none;
+
   --bg: #15131c;
   --surface: #1f1c29;
   --text: #f3ecdd;
   --muted: #c2b9a9;
   --accent: #dcb765;
   --on-accent: #15131c;
+  --ornament: #dcb765;
   --rule: #3d384b;
   --control: #8a829f;
   --focus: #ffffff;
@@ -23,92 +45,180 @@ html[data-style="marquee"] {
   --art-2: #4a4162;
   --art-3: #6b6088;
   --art-accent: #dcb765;
-
-  --font-display: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --h-weight: 400;
-  --h-style: normal;
-  --h-track: 0.01em;
-
-  --radius: 2px;
-  --btn-radius: 2px;
-  --btn-bg: transparent;
-  --btn-text: var(--accent);
-  --card-border: 1px solid var(--rule);
-  --card-shadow: none;
-  --header-rule: 1px solid var(--rule);
-  --hero-align: center;
-  --bulbs: block;
 }
 
-html[data-style="playbill"] {
+html[data-style="marquee"][data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f0e2;
-  --surface: #fffaf0;
-  --text: #221c16;
-  --muted: #564c41;
-  --accent: #96281d;
+  --bg: #f7f2e7;
+  --surface: #fffdf8;
+  --text: #1d1826;
+  --muted: #554d5e;
+  --accent: #765510;
   --on-accent: #ffffff;
-  --rule: #cdc1aa;
-  --control: #85786a;
-  --focus: #221c16;
+  --ornament: #b48a2e;
+  --rule: #d9d0bf;
+  --control: #857b8c;
+  --focus: #1d1826;
 
-  --art-bg: #ebe1cb;
-  --art-1: #2a221a;
-  --art-2: #a98f63;
-  --art-3: #d2c19f;
-  --art-accent: #96281d;
+  --art-bg: #ebe3d3;
+  --art-1: #2c2440;
+  --art-2: #8f84a6;
+  --art-3: #c9c0d6;
+  --art-accent: #c9a04a;
+}
 
-  --font-display: Baskerville, "Baskerville Old Face", "Hoefler Text", "Libre Baskerville", Georgia, "Times New Roman", serif;
-  --font-body: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --h-weight: 700;
+/* ---------- Velvet: curtain red, italic serif, framed hero ---------- */
+
+html[data-style="velvet"] {
+  --font-display: Baskerville, "Hoefler Text", "Baskerville Old Face", "Libre Baskerville", Georgia, serif;
+  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --h-style: italic;
   --h-track: 0;
-
-  --radius: 0px;
-  --btn-radius: 0px;
   --btn-bg: var(--accent);
   --btn-text: var(--on-accent);
-  --card-border: 1px solid var(--text);
-  --card-shadow: none;
-  --header-rule: 4px double var(--text);
-  --hero-align: center;
-  --bulbs: none;
 }
 
-html[data-style="matinee"] {
+html[data-style="velvet"][data-theme="dark"] {
+  --bg: #240d12;
+  --surface: #32151a;
+  --text: #f6eadb;
+  --muted: #d6c2b3;
+  --accent: #e2bd72;
+  --on-accent: #240d12;
+  --ornament: #e2bd72;
+  --rule: #54272e;
+  --control: #a98385;
+
+  --art-bg: #32151a;
+  --art-1: #150609;
+  --art-2: #6b3640;
+  --art-3: #8d5560;
+  --art-accent: #e2bd72;
+}
+
+html[data-style="velvet"][data-theme="light"] {
   color-scheme: light;
-  --bg: #f3f6f3;
-  --surface: #ffffff;
-  --text: #1c2928;
-  --muted: #485856;
-  --accent: #2a585d;
+  --bg: #f8efe6;
+  --surface: #fffaf4;
+  --text: #2a1215;
+  --muted: #5e4649;
+  --accent: #8a1f2b;
   --on-accent: #ffffff;
-  --rule: #cbd6d1;
-  --control: #6a7b77;
-  --focus: #1c2928;
+  --ornament: #b48a2e;
+  --rule: #e2d1c4;
+  --control: #8f7577;
+  --focus: #2a1215;
 
-  --art-bg: #dfe9e4;
-  --art-1: #2a585d;
-  --art-2: #6f9a94;
-  --art-3: #b5cbc3;
-  --art-accent: #e0a552;
+  --art-bg: #f0e0d4;
+  --art-1: #5c1620;
+  --art-2: #b57f84;
+  --art-3: #dcbdb9;
+  --art-accent: #c9a04a;
+}
 
-  --font-display: "Avenir Next", Avenir, Futura, "Century Gothic", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --h-weight: 700;
-  --h-style: normal;
-  --h-track: -0.02em;
+/* ---------- Deco: ink green and brass, geometric capitals ---------- */
 
-  --radius: 18px;
-  --btn-radius: 999px;
+html[data-style="deco"] {
+  --font-display: Futura, "Century Gothic", "Avenir Next", "Gill Sans", "Segoe UI", sans-serif;
+  --font-body: "Avenir Next", Avenir, "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  --h-weight: 500;
+  --h-track: 0.1em;
+  --h-transform: uppercase;
+  --h1-size: clamp(1.8rem, 1.2rem + 3vw, 3.3rem);
+  --radius: 0px;
+  --btn-radius: 0px;
+  --btn-transform: uppercase;
+  --btn-track: 0.1em;
+}
+
+html[data-style="deco"][data-theme="dark"] {
+  --bg: #0e1a1a;
+  --surface: #152524;
+  --text: #f0ece0;
+  --muted: #bcc5bd;
+  --accent: #d4b36a;
+  --on-accent: #0e1a1a;
+  --ornament: #d4b36a;
+  --rule: #2c4240;
+  --control: #7b918c;
+
+  --art-bg: #152524;
+  --art-1: #071010;
+  --art-2: #2f5650;
+  --art-3: #4d7a72;
+  --art-accent: #d4b36a;
+}
+
+html[data-style="deco"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f1e7;
+  --surface: #fdfcf6;
+  --text: #10211f;
+  --muted: #46564f;
+  --accent: #1f5a4f;
+  --on-accent: #ffffff;
+  --ornament: #a98632;
+  --rule: #d3d6c8;
+  --control: #73857d;
+  --focus: #10211f;
+
+  --art-bg: #e4e6d8;
+  --art-1: #1f5a4f;
+  --art-2: #6f9a8c;
+  --art-3: #b4cbbf;
+  --art-accent: #c9a04a;
+}
+
+/* ---------- Spotlight: midnight blue, a soft pool of light, larger type ---------- */
+
+html[data-style="spotlight"] {
+  --font-display: "Big Caslon", "Hoefler Text", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --h-track: 0;
+  --h1-size: clamp(2.5rem, 1.6rem + 4.6vw, 4.75rem);
+  --radius: 6px;
+  --btn-radius: 6px;
   --btn-bg: var(--accent);
   --btn-text: var(--on-accent);
-  --card-border: 1px solid transparent;
-  --card-shadow: 0 1px 2px rgba(28, 41, 40, 0.08), 0 8px 24px rgba(28, 41, 40, 0.08);
-  --header-rule: 1px solid var(--rule);
-  --hero-align: start;
-  --bulbs: none;
+}
+
+html[data-style="spotlight"][data-theme="dark"] {
+  --bg: #0f1524;
+  --surface: #182036;
+  --text: #eef0f5;
+  --muted: #b9c0d2;
+  --accent: #f0c38a;
+  --on-accent: #0f1524;
+  --ornament: #f0c38a;
+  --rule: #2c3654;
+  --control: #7f8aa8;
+  --hero-glow: radial-gradient(ellipse 60% 75% at 50% 0%, rgba(240, 195, 138, 0.17), transparent 70%);
+
+  --art-bg: #182036;
+  --art-1: #070b16;
+  --art-2: #33426b;
+  --art-3: #51638f;
+  --art-accent: #f0c38a;
+}
+
+html[data-style="spotlight"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --text: #131a2c;
+  --muted: #4a536a;
+  --accent: #1d3a7a;
+  --on-accent: #ffffff;
+  --ornament: #c58f3d;
+  --rule: #d5d9e4;
+  --control: #77809a;
+  --focus: #131a2c;
+  --hero-glow: radial-gradient(ellipse 60% 75% at 50% 0%, rgba(240, 195, 138, 0.4), transparent 70%);
+
+  --art-bg: #e3e7f0;
+  --art-1: #1d3a7a;
+  --art-2: #7d8fb8;
+  --art-3: #bcc6dc;
+  --art-accent: #e0a552;
 }
 
 /* ---------- Display options ---------- */
@@ -117,15 +227,19 @@ html[data-text="lg"] { font-size: 112.5%; }
 html[data-text="xl"] { font-size: 125%; }
 html[data-text="xxl"] { font-size: 150%; }
 
-html[data-style="marquee"][data-contrast="high"] {
+/* High contrast: one dark and one light palette; each look keeps its own light accent. */
+html[data-theme="dark"][data-contrast="high"] {
   --bg: #000000;
   --surface: #000000;
   --text: #ffffff;
   --muted: #ffffff;
   --accent: #ffe08a;
   --on-accent: #000000;
+  --ornament: #ffe08a;
   --rule: #ffffff;
   --control: #ffffff;
+  --focus: #ffffff;
+  --hero-glow: none;
   --art-bg: #000000;
   --art-1: #ffffff;
   --art-2: #a0a0a0;
@@ -133,37 +247,28 @@ html[data-style="marquee"][data-contrast="high"] {
   --art-accent: #ffe08a;
 }
 
-html[data-style="playbill"][data-contrast="high"] {
+html[data-theme="light"][data-contrast="high"] {
   --bg: #ffffff;
   --surface: #ffffff;
   --text: #000000;
   --muted: #000000;
-  --accent: #7a0f05;
+  --accent: #5a3d00;
   --on-accent: #ffffff;
+  --ornament: #5a3d00;
   --rule: #000000;
   --control: #000000;
+  --focus: #000000;
+  --hero-glow: none;
   --art-bg: #ffffff;
   --art-1: #000000;
   --art-2: #6b6b6b;
   --art-3: #b5b5b5;
-  --art-accent: #7a0f05;
+  --art-accent: #5a3d00;
 }
 
-html[data-style="matinee"][data-contrast="high"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --text: #000000;
-  --muted: #000000;
-  --accent: #003f45;
-  --on-accent: #ffffff;
-  --rule: #000000;
-  --control: #000000;
-  --art-bg: #ffffff;
-  --art-1: #000000;
-  --art-2: #6b6b6b;
-  --art-3: #b5b5b5;
-  --art-accent: #003f45;
-}
+html[data-style="velvet"][data-theme="light"][data-contrast="high"] { --accent: #6d0f1a; --ornament: #6d0f1a; --art-accent: #6d0f1a; }
+html[data-style="deco"][data-theme="light"][data-contrast="high"] { --accent: #003f37; --ornament: #003f37; --art-accent: #003f37; }
+html[data-style="spotlight"][data-theme="light"][data-contrast="high"] { --accent: #0f2a66; --ornament: #0f2a66; --art-accent: #0f2a66; }
 
 html[data-contrast="high"] {
   --card-border: 2px solid var(--rule);
@@ -177,6 +282,10 @@ html[data-font="plain"] {
   --h-weight: 700;
   --h-style: normal;
   --h-track: 0;
+  --h-transform: none;
+  --h1-size: clamp(2rem, 1.4rem + 3.4vw, 3.6rem);
+  --btn-transform: none;
+  --btn-track: 0;
 }
 
 html[data-font="plain"] body {
@@ -215,15 +324,22 @@ h3 {
   font-weight: var(--h-weight);
   font-style: var(--h-style);
   letter-spacing: var(--h-track);
+  text-transform: var(--h-transform);
   line-height: 1.12;
   margin: 0 0 0.5em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
-h1 { font-size: clamp(2.3rem, 1.5rem + 4vw, 4.25rem); }
+h1 { font-size: var(--h1-size); }
 h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); }
 h3 { font-size: 1.35rem; }
+
+html[data-style="deco"] h1,
+html[data-style="deco"] h2,
+html[data-style="deco"] h3 { line-height: 1.25; }
+
+html[data-style="deco"] h2 { font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.8rem); }
 
 p { margin: 0 0 1em; }
 
@@ -311,6 +427,8 @@ html[data-font="plain"] .eyebrow {
   color: var(--btn-text);
   font: inherit;
   font-weight: 700;
+  letter-spacing: var(--btn-track);
+  text-transform: var(--btn-transform);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -351,8 +469,6 @@ html[data-font="plain"] .eyebrow {
   background: var(--bg);
 }
 
-html[data-style="matinee"] .site-header { background: var(--surface); }
-
 .header-inner {
   position: relative;
   display: flex;
@@ -376,6 +492,8 @@ html[data-style="matinee"] .site-header { background: var(--surface); }
   font-family: var(--font-display);
   font-weight: var(--h-weight);
   font-style: var(--h-style);
+  letter-spacing: var(--h-track);
+  text-transform: var(--h-transform);
   font-size: 1.6rem;
   line-height: 1.1;
 }
@@ -394,18 +512,12 @@ html[data-style="marquee"] .wordmark-main {
   font-size: 1.3rem;
 }
 
-html[data-style="playbill"] .header-inner {
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-}
+html[data-style="velvet"] .wordmark-main { font-size: 1.75rem; }
 
-html[data-style="playbill"] .wordmark {
-  margin-right: 0;
-  justify-content: center;
+html[data-style="deco"] .wordmark-main {
+  letter-spacing: 0.16em;
+  font-size: 1.1rem;
 }
-
-html[data-style="playbill"] .wordmark-main { font-size: 2.1rem; }
 
 html[data-font="plain"] .wordmark-main,
 html[data-font="plain"] .wordmark-sub {
@@ -413,6 +525,7 @@ html[data-font="plain"] .wordmark-sub {
   text-transform: none;
 }
 
+html[data-font="plain"] .wordmark-main { font-size: 1.4rem; }
 html[data-font="plain"] .wordmark-sub { font-size: 0.875rem; }
 
 .site-nav ul {
@@ -481,7 +594,7 @@ html[data-links="underline"] .card-title a {
   z-index: 10;
   top: calc(100% + 0.5rem);
   right: clamp(1rem, 4vw, 2.5rem);
-  width: min(26rem, calc(100% - 2rem));
+  width: min(27rem, calc(100% - 2rem));
   padding: 1.25rem 1.25rem 1rem;
   border: 2px solid var(--accent);
   border-radius: var(--radius);
@@ -545,7 +658,7 @@ html[data-links="underline"] .card-title a {
   min-height: 2.75rem;
   padding: 0.4rem 0.85rem;
   border: 2px solid var(--control);
-  border-radius: min(var(--btn-radius), 12px);
+  border-radius: var(--btn-radius);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -607,53 +720,81 @@ html[data-links="underline"] .card-title a {
 
 .section + .section { border-top: 1px solid var(--rule); }
 
-html[data-style="playbill"] .section + .section { border-top: 4px double var(--text); }
-
 .section-head { margin-bottom: 2rem; }
-
-html[data-style="playbill"] .section-head { text-align: center; }
 
 .prose { max-width: 40rem; }
 
-html[data-style="playbill"] .prose-center { margin-inline: auto; }
+html[data-style="velvet"] .section-head,
+html[data-style="deco"] .section-head { text-align: center; }
+
+html[data-style="velvet"] .prose-center,
+html[data-style="deco"] .prose-center { margin-inline: auto; }
 
 /* ---------- Hero ---------- */
 
 .hero {
+  position: relative;
   padding-block: clamp(3rem, 10vw, 7rem);
-  text-align: var(--hero-align);
+  background-image: var(--hero-glow);
+  text-align: center;
 }
 
-.hero .lede { margin-inline: 0; }
-
-html[data-style="marquee"] .hero .lede,
-html[data-style="playbill"] .hero .lede { margin-inline: auto; }
+.hero .lede { margin-inline: auto; }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  justify-content: var(--hero-align);
+  justify-content: center;
   margin-top: 2rem;
 }
 
-.bulbs {
-  display: var(--bulbs);
+/* The strip above and below the hero: bulbs for Marquee, speed lines for Deco. */
+.bulbs { display: none; }
+
+html[data-style="marquee"] .bulbs {
+  display: block;
   height: 0.6rem;
-  background-image: radial-gradient(circle, var(--accent) 0, var(--accent) 0.15rem, transparent 0.19rem);
+  background-image: radial-gradient(circle, var(--ornament) 0, var(--ornament) 0.15rem, transparent 0.19rem);
   background-size: 1.6rem 0.6rem;
   background-position: center;
   background-repeat: repeat-x;
 }
 
-html[data-style="playbill"] .hero h1::after {
+html[data-style="deco"] .bulbs {
+  display: block;
+  height: 9px;
+  background-image:
+    linear-gradient(var(--ornament), var(--ornament)),
+    linear-gradient(var(--ornament), var(--ornament)),
+    linear-gradient(var(--ornament), var(--ornament));
+  background-size: 100% 1px;
+  background-position: 0 0, 0 4px, 0 8px;
+  background-repeat: no-repeat;
+}
+
+html[data-style="deco"] .hero h1::after {
   content: "";
   display: block;
-  width: 5rem;
-  height: 3px;
-  margin: 1.5rem auto 0;
-  background: var(--accent);
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 1.75rem auto 0;
+  background: var(--ornament);
+  transform: rotate(45deg);
 }
+
+/* Velvet: a fine double line around the hero, like a proscenium. */
+html[data-style="velvet"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 1rem clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--ornament);
+  outline: 1px solid var(--ornament);
+  outline-offset: -7px;
+  pointer-events: none;
+}
+
+html[data-style="velvet"] .hero .wrap { padding-inline: clamp(2.25rem, 9vw, 5rem); }
 
 /* ---------- Production cards ---------- */
 
@@ -703,6 +844,8 @@ html[data-style="playbill"] .hero h1::after {
   font-size: 1.75rem;
 }
 
+html[data-style="deco"] .card-title { font-size: 1.3rem; }
+
 .card-title a {
   color: var(--text);
   text-decoration: none;
@@ -745,7 +888,9 @@ html[data-style="playbill"] .hero h1::after {
   font-weight: 600;
 }
 
-.show-hero { padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem); }
+.show-hero {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
 
 .show-hero-inner {
   display: grid;
@@ -801,6 +946,8 @@ html[data-style="playbill"] .hero h1::after {
 }
 
 .details h2 { font-size: 1.5rem; }
+
+html[data-style="deco"] .details h2 { font-size: 1.25rem; }
 
 .details dl { margin: 0; }
 
@@ -869,7 +1016,7 @@ html[data-font="plain"] .details dt {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
-  margin: 0;
+  margin: 0 0 0.75rem;
   padding: 0;
   list-style: none;
 }
