@@ -1,6 +1,6 @@
 # Sister Friend Productions (mock-up)
 
-A design mock-up for a small, family-run theatre production company: a landing page and two production pages.
+A design mock-up for a small, family-run theater production company: a landing page and two production pages.
 
 Live at https://harmonicsystems.github.io/sister-friend/
 
