@@ -499,22 +499,10 @@ html[data-font="plain"] .eyebrow {
   line-height: 1.1;
 }
 
-.wordmark-sub {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-html[data-font="plain"] .wordmark-main,
-html[data-font="plain"] .wordmark-sub {
+html[data-font="plain"] .wordmark-main {
   letter-spacing: 0.02em;
-  text-transform: none;
+  font-size: 1.4rem;
 }
-
-html[data-font="plain"] .wordmark-main { font-size: 1.4rem; }
-html[data-font="plain"] .wordmark-sub { font-size: 0.875rem; }
 
 .site-nav ul {
   display: flex;
