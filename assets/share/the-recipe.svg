@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Link-preview image for The Recipe: the site's own cooking-pot art.
+       Rendered to the-recipe.png by tools/render-share-images.sh. -->
+  <defs>
+    <radialGradient id="glow" cx="600" cy="-40" r="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0c38a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f0c38a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0f1524"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="600" y="108" text-anchor="middle" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="24" font-weight="700" letter-spacing="6" fill="#f0c38a">SISTER FRIEND</text>
+  <text x="600" y="212" text-anchor="middle" font-family="'Big Caslon', 'Hoefler Text', Palatino, Georgia, serif" font-size="100" fill="#eef0f5">The Recipe</text>
+  <g transform="translate(280 182) scale(1.6)">
+    <g fill="none" stroke="#51638f" stroke-width="5" stroke-linecap="round">
+      <path d="M165 118 C150 98 180 84 165 62"/>
+      <path d="M200 112 C185 92 215 78 200 54"/>
+      <path d="M235 118 C220 98 250 84 235 62"/>
+    </g>
+    <rect x="190" y="128" width="20" height="12" rx="4" fill="#51638f"/>
+    <path d="M120 158 Q200 122 280 158 Z" fill="#51638f"/>
+    <rect x="88" y="176" width="28" height="12" rx="6" fill="#51638f"/>
+    <rect x="284" y="176" width="28" height="12" rx="6" fill="#51638f"/>
+    <path d="M116 166 H284 V214 Q284 248 250 248 H150 Q116 248 116 214 Z" fill="#f0c38a"/>
+    <rect x="60" y="258" width="280" height="5" rx="2.5" fill="#33426b"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Link-preview image for The Sound of Music: the site's own hills-and-sun art.
+       Rendered to the-sound-of-music.png by tools/render-share-images.sh. -->
+  <defs>
+    <radialGradient id="glow" cx="600" cy="-40" r="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0c38a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f0c38a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0f1524"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="930" cy="388" r="62" fill="#f0c38a"/>
+  <path d="M0 461 L180 384 L315 433 L510 330 L675 415 L810 368 L1020 445 L1200 399 V630 H0Z" fill="#51638f"/>
+  <path d="M0 522 L240 445 L450 507 L690 422 L930 510 L1200 461 V630 H0Z" fill="#33426b"/>
+  <path d="M0 571 Q300 519 600 556 T1200 538 V630 H0Z" fill="#070b16"/>
+  <text x="600" y="122" text-anchor="middle" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="24" font-weight="700" letter-spacing="6" fill="#f0c38a">SISTER FRIEND</text>
+  <text x="600" y="232" text-anchor="middle" font-family="'Big Caslon', 'Hoefler Text', Palatino, Georgia, serif" font-size="92" fill="#eef0f5">The Sound of Music</text>
+</svg>

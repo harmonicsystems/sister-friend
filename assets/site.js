@@ -192,7 +192,7 @@
       'aria-controls': 'display-panel'
     }, [
       el('span', { 'class': 'display-toggle-icon', 'aria-hidden': 'true', text: 'Aa' }),
-      el('span', { text: 'Display options' })
+      el('span', { 'class': 'display-toggle-label', text: 'Display' }, [el('span', { 'class': 'sr-only', text: ' options' })])
     ]);
 
     var heading = el('h2', { id: 'display-heading', tabindex: '-1', text: 'Display options' });

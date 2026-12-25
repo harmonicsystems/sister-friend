@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Link-preview image for the home page: two stars sharing a spotlight.
+       Rendered to home.png by tools/render-share-images.sh. Keep the important
+       parts inside the middle 630px square; some apps crop previews to a square. -->
+  <defs>
+    <radialGradient id="glow" cx="600" cy="-40" r="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0c38a" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f0c38a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c38a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f0c38a" stop-opacity="0.2"/>
+    </linearGradient>
+    <path id="star" stroke-width="16" stroke-linejoin="round" d="M0 -58 L15.87 -21.84 L55.16 -17.92 L25.68 8.34 L34.09 46.92 L0 27 L-34.09 46.92 L-25.68 8.34 L-55.16 -17.92 L-15.87 -21.84 Z"/>
+    <path id="twinkle" d="M0 -12 Q1.5 -1.5 12 0 Q1.5 1.5 0 12 Q-1.5 1.5 -12 0 Q-1.5 -1.5 0 -12 Z"/>
+  </defs>
+  <rect width="1200" height="630" fill="#0f1524"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M566 0 H634 L800 318 H400 Z" fill="url(#beam)"/>
+  <ellipse cx="600" cy="320" rx="210" ry="24" fill="#f0c38a" opacity="0.26"/>
+  <use xlink:href="#star" href="#star" transform="translate(662 252) rotate(13) scale(0.8)" fill="#f6ead6" stroke="#f6ead6"/>
+  <use xlink:href="#star" href="#star" transform="translate(548 236) rotate(-10)" fill="#f0c38a" stroke="#f0c38a"/>
+  <use xlink:href="#twinkle" href="#twinkle" transform="translate(440 150)" fill="#f6ead6" opacity="0.8"/>
+  <use xlink:href="#twinkle" href="#twinkle" transform="translate(770 128) scale(0.7)" fill="#f0c38a" opacity="0.9"/>
+  <use xlink:href="#twinkle" href="#twinkle" transform="translate(742 214) scale(0.5)" fill="#f6ead6" opacity="0.7"/>
+  <text x="600" y="468" text-anchor="middle" font-family="'Big Caslon', 'Hoefler Text', Palatino, Georgia, serif" font-size="108" fill="#eef0f5">Sister Friend</text>
+  <text x="600" y="540" text-anchor="middle" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="25" font-weight="700" letter-spacing="5" fill="#f0c38a">STORIES WORTH GATHERING FOR</text>
+</svg>

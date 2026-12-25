@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Browser-tab icon: one gold star on midnight blue. -->
+  <rect width="64" height="64" rx="14" fill="#0f1524"/>
+  <path transform="translate(32 34) scale(0.42)" fill="#f0c38a" stroke="#f0c38a" stroke-width="16" stroke-linejoin="round" d="M0 -58 L15.87 -21.84 L55.16 -17.92 L25.68 8.34 L34.09 46.92 L0 27 L-34.09 46.92 L-25.68 8.34 L-55.16 -17.92 L-15.87 -21.84 Z"/>
+</svg>

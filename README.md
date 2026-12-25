@@ -10,6 +10,9 @@ Live at https://harmonicsystems.github.io/sister-friend/
 - `the-sound-of-music.html`, `the-recipe.html`: production pages
 - `assets/site.css`: the Spotlight theme in five palettes (Midnight, Evergreen, Aubergine, Garnet, Charcoal), each with a light and a dark side, and the display options
 - `assets/site.js`: the Display options panel; choices are saved in the browser
+- `assets/share/`: link-preview images (the thumbnail shown when a link is texted), one per page, each an SVG source and its rendered PNG
+- `assets/favicon.svg`, `assets/apple-touch-icon.png`: browser-tab and home-screen icons
+- `tools/render-share-images.sh`: re-renders the PNGs from the SVGs with headless Chrome
 
 Plain HTML, CSS and JavaScript. No build step, no web fonts, no tracking.
 
@@ -28,6 +31,10 @@ Add `&mode=light`, `&mode=dark` or `&mode=auto` (match the device, the default),
 ## Display options
 
 Palette; light, dark or match device; text size (four steps); contrast (standard or high), a plain easy-to-read font, underlined links, and reduced motion. The site also follows the device's own light or dark, contrast and motion settings on first visit.
+
+## Link previews
+
+Each page names its own preview image in `og:image`. Those addresses are absolute, so they need updating if the site moves to another domain. Messaging apps cache previews per link; adding something like `?v=2` to the link makes them fetch a fresh one.
 
 ## Still to fill in
 
