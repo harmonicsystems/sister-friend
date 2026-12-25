@@ -1,0 +1,266 @@
+/* Sister Friend Productions — display options.
+   Loaded in <head> (not deferred) so the saved look is applied before first paint.
+   Choices live in localStorage under one key and are mirrored as data-* attributes
+   on <html>, which is all the stylesheet reads. */
+(function () {
+  'use strict';
+
+  var KEY = 'sfp-display';
+  var root = document.documentElement;
+
+  var GROUPS = [
+    {
+      key: 'style',
+      legend: 'Style',
+      choices: [
+        ['marquee', 'Marquee', 'Dark and gold'],
+        ['playbill', 'Playbill', 'Cream and classic'],
+        ['matinee', 'Matinee', 'Light and modern']
+      ]
+    },
+    {
+      key: 'text',
+      legend: 'Text size',
+      choices: [
+        ['md', 'Standard'],
+        ['lg', 'Large'],
+        ['xl', 'Larger'],
+        ['xxl', 'Largest']
+      ]
+    },
+    {
+      key: 'contrast',
+      legend: 'Contrast',
+      choices: [
+        ['standard', 'Standard'],
+        ['high', 'High']
+      ]
+    }
+  ];
+
+  var TOGGLES = [
+    { key: 'font', on: 'plain', label: 'Plain, easy-to-read font' },
+    { key: 'links', on: 'underline', label: 'Underline every link' },
+    { key: 'motion', on: 'reduce', label: 'Reduce motion' }
+  ];
+
+  function prefers(query) {
+    return !!(window.matchMedia && window.matchMedia(query).matches);
+  }
+
+  // Start from what the visitor's device already asks for.
+  function defaults() {
+    return {
+      style: 'marquee',
+      text: 'md',
+      contrast: prefers('(prefers-contrast: more)') ? 'high' : 'standard',
+      font: 'off',
+      links: 'off',
+      motion: prefers('(prefers-reduced-motion: reduce)') ? 'reduce' : 'off'
+    };
+  }
+
+  function valid(key, value) {
+    var i, j;
+    for (i = 0; i < GROUPS.length; i++) {
+      if (GROUPS[i].key === key) {
+        for (j = 0; j < GROUPS[i].choices.length; j++) {
+          if (GROUPS[i].choices[j][0] === value) return true;
+        }
+        return false;
+      }
+    }
+    for (i = 0; i < TOGGLES.length; i++) {
+      if (TOGGLES[i].key === key) return value === 'off' || value === TOGGLES[i].on;
+    }
+    return false;
+  }
+
+  function load() {
+    var state = defaults();
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(state).forEach(function (key) {
+        if (valid(key, saved[key])) state[key] = saved[key];
+      });
+    } catch (e) { /* private mode or bad JSON: defaults are fine */ }
+    return state;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  function apply() {
+    Object.keys(state).forEach(function (key) {
+      root.setAttribute('data-' + key, state[key]);
+    });
+  }
+
+  var state = load();
+
+  // A link like ?style=playbill opens the site in that look (for sharing options).
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var wanted = params.get('style');
+    if (valid('style', wanted)) {
+      state.style = wanted;
+      save();
+      params.delete('style');
+      var rest = params.toString();
+      window.history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+    }
+  } catch (e) { /* ignore */ }
+
+  apply();
+
+  // ---------- Panel ----------
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (name) {
+      if (name === 'text') node.textContent = attrs[name];
+      else node.setAttribute(name, attrs[name]);
+    });
+    (children || []).forEach(function (child) { node.appendChild(child); });
+    return node;
+  }
+
+  function build(mount) {
+    var inputs = [];
+    var status = el('p', { 'class': 'sr-only', role: 'status', 'aria-live': 'polite' });
+
+    function set(key, value, announcement) {
+      state[key] = value;
+      save();
+      apply();
+      sync();
+      status.textContent = announcement || '';
+    }
+
+    function sync() {
+      inputs.forEach(function (input) {
+        var key = input.getAttribute('data-key');
+        input.checked = state[key] === input.value;
+      });
+    }
+
+    var toggle = el('button', {
+      type: 'button',
+      'class': 'display-toggle',
+      'aria-expanded': 'false',
+      'aria-controls': 'display-panel'
+    }, [
+      el('span', { 'class': 'display-toggle-icon', 'aria-hidden': 'true', text: 'Aa' }),
+      el('span', { text: 'Display options' })
+    ]);
+
+    var heading = el('h2', { id: 'display-heading', tabindex: '-1', text: 'Display options' });
+    var panel = el('div', {
+      id: 'display-panel',
+      'class': 'display-panel',
+      role: 'region',
+      'aria-labelledby': 'display-heading',
+      hidden: ''
+    }, [
+      heading,
+      el('p', { text: 'Pick a look and make the page comfortable to read. Your choices are remembered on this device.' })
+    ]);
+
+    GROUPS.forEach(function (group) {
+      var choices = el('div', { 'class': 'choices' });
+      group.choices.forEach(function (choice) {
+        var input = el('input', { type: 'radio', name: 'sfp-' + group.key, value: choice[0], 'data-key': group.key });
+        input.addEventListener('change', function () {
+          if (input.checked) set(group.key, choice[0], group.legend + ': ' + choice[1]);
+        });
+        inputs.push(input);
+        var face = el('span', { 'class': 'choice-face' }, [el('span', { 'class': 'choice-name', text: choice[1] })]);
+        if (choice[2]) face.appendChild(el('span', { 'class': 'choice-note', text: choice[2] }));
+        choices.appendChild(el('label', { 'class': 'choice' }, [input, face]));
+      });
+      panel.appendChild(el('fieldset', {}, [el('legend', { text: group.legend }), choices]));
+    });
+
+    var more = el('fieldset', {}, [el('legend', { text: 'Reading comfort' })]);
+    TOGGLES.forEach(function (item) {
+      var input = el('input', { type: 'checkbox', value: item.on, 'data-key': item.key });
+      input.addEventListener('change', function () {
+        set(item.key, input.checked ? item.on : 'off', item.label + (input.checked ? ': on' : ': off'));
+      });
+      inputs.push(input);
+      more.appendChild(el('label', { 'class': 'toggle' }, [input, el('span', { text: item.label })]));
+    });
+    panel.appendChild(more);
+
+    var reset = el('button', { type: 'button', 'class': 'btn btn-quiet', text: 'Reset' });
+    var close = el('button', { type: 'button', 'class': 'btn btn-quiet', text: 'Close' });
+    panel.appendChild(el('div', { 'class': 'display-actions' }, [reset, close]));
+    panel.appendChild(status);
+
+    function open(focusPanel) {
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      if (focusPanel) heading.focus();
+    }
+
+    function shut(returnFocus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (returnFocus) toggle.focus();
+    }
+
+    toggle.addEventListener('click', function () {
+      if (panel.hidden) open(false); else shut(false);
+    });
+
+    close.addEventListener('click', function () { shut(true); });
+
+    reset.addEventListener('click', function () {
+      state = defaults();
+      save();
+      apply();
+      sync();
+      status.textContent = 'Display options reset';
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !panel.hidden) shut(true);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (panel.hidden) return;
+      if (mount.contains(event.target)) return;
+      if (event.target.closest && event.target.closest('[data-open-display]')) return;
+      shut(false);
+    });
+
+    mount.appendChild(toggle);
+    mount.appendChild(panel);
+    sync();
+
+    // Buttons elsewhere on the page that open the panel.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-open-display]'), function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        open(true);
+        heading.scrollIntoView({ block: 'center' });
+      });
+    });
+
+    // Footer links: switch look in place; the href still works as a shareable link.
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-set-style]'), function (link) {
+      link.addEventListener('click', function (event) {
+        var value = link.getAttribute('data-set-style');
+        if (!valid('style', value)) return;
+        event.preventDefault();
+        set('style', value, 'Style: ' + link.textContent);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var mount = document.querySelector('[data-display-options]');
+    if (mount) build(mount);
+  });
+})();
