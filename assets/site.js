@@ -10,13 +10,14 @@
 
   var GROUPS = [
     {
-      key: 'style',
-      legend: 'Style',
+      key: 'palette',
+      legend: 'Palette',
       choices: [
-        ['marquee', 'Marquee', 'Gold and aubergine'],
-        ['velvet', 'Velvet', 'Curtain red, italic'],
-        ['deco', 'Deco', 'Brass and ink green'],
-        ['spotlight', 'Spotlight', 'Midnight blue']
+        ['midnight', 'Midnight', 'Blue and apricot gold'],
+        ['evergreen', 'Evergreen', 'Ink green and brass'],
+        ['aubergine', 'Aubergine', 'Plum and gold'],
+        ['garnet', 'Garnet', 'Curtain red and gold'],
+        ['charcoal', 'Charcoal', 'Black and champagne']
       ]
     },
     {
@@ -48,6 +49,9 @@
     }
   ];
 
+  // Links and saved choices from the earlier round of looks map onto today's palettes.
+  var EARLIER_LOOKS = { spotlight: 'midnight', deco: 'evergreen', marquee: 'aubergine', velvet: 'garnet' };
+
   var TOGGLES = [
     { key: 'font', on: 'plain', label: 'Plain, easy-to-read font' },
     { key: 'links', on: 'underline', label: 'Underline every link' },
@@ -61,7 +65,7 @@
   // Start from what the visitor's device already asks for.
   function defaults() {
     return {
-      style: 'marquee',
+      palette: 'midnight',
       mode: 'auto',
       text: 'md',
       contrast: prefers('(prefers-contrast: more)') ? 'high' : 'standard',
@@ -94,6 +98,7 @@
       Object.keys(state).forEach(function (key) {
         if (valid(key, saved[key])) state[key] = saved[key];
       });
+      if (!saved.palette && EARLIER_LOOKS[saved.style]) state.palette = EARLIER_LOOKS[saved.style];
     } catch (e) { /* private mode or bad JSON: defaults are fine */ }
     return state;
   }
@@ -117,11 +122,17 @@
 
   var state = load();
 
-  // A link like ?style=velvet&mode=light opens the site that way (for sharing options).
+  // A link like ?palette=evergreen&mode=dark opens the site that way (for sharing options).
   try {
     var params = new URLSearchParams(window.location.search);
     var changed = false;
-    ['style', 'mode'].forEach(function (key) {
+    var earlier = EARLIER_LOOKS[params.get('style')];
+    if (earlier && !params.get('palette')) {
+      state.palette = earlier;
+      params.delete('style');
+      changed = true;
+    }
+    ['palette', 'mode'].forEach(function (key) {
       var wanted = params.get(key);
       if (valid(key, wanted)) {
         state[key] = wanted;
@@ -204,8 +215,12 @@
           if (input.checked) set(group.key, choice[0], group.legend + ': ' + choice[1]);
         });
         inputs.push(input);
-        var face = el('span', { 'class': 'choice-face' }, [el('span', { 'class': 'choice-name', text: choice[1] })]);
-        if (choice[2]) face.appendChild(el('span', { 'class': 'choice-note', text: choice[2] }));
+        var text = el('span', { 'class': 'choice-text' }, [el('span', { 'class': 'choice-name', text: choice[1] })]);
+        if (choice[2]) text.appendChild(el('span', { 'class': 'choice-note', text: choice[2] }));
+        var face = el('span', { 'class': 'choice-face' }, [text]);
+        if (group.key === 'palette') {
+          face.insertBefore(el('span', { 'class': 'swatch', 'data-swatch': choice[0], 'aria-hidden': 'true' }), text);
+        }
         choices.appendChild(el('label', { 'class': 'choice' }, [input, face]));
       });
       panel.appendChild(el('fieldset', {}, [el('legend', { text: group.legend }), choices]));
@@ -278,7 +293,7 @@
     });
 
     // Footer links: switch in place; the href still works as a shareable link.
-    [['style', 'Style'], ['mode', 'Light or dark']].forEach(function (pair) {
+    [['palette', 'Palette'], ['mode', 'Light or dark']].forEach(function (pair) {
       var attr = 'data-set-' + pair[0];
       Array.prototype.forEach.call(document.querySelectorAll('a[' + attr + ']'), function (link) {
         link.addEventListener('click', function (event) {

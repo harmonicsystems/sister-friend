@@ -1,187 +1,29 @@
 /* Sister Friend Productions — mock-up styles
-   Four looks in the Marquee family (data-style on <html>): marquee, velvet, deco,
-   spotlight. Each has a light and a dark palette (data-theme, resolved by site.js
-   from the visitor's Light / Dark / Match device choice).
+   One theme (Spotlight: large serif headlines, a soft pool of light behind the hero)
+   in several palettes (data-palette on <html>): midnight, evergreen, aubergine,
+   garnet, charcoal. Each palette has a light and a dark side (data-theme, resolved
+   by site.js from the visitor's Light / Dark / Match device choice).
    Display options (also on <html>): data-text, data-contrast, data-font,
    data-links, data-motion. All sizes are in rem so text size scales everything. */
 
-/* ---------- Marquee: shape, type and dark palette (also the no-JS default) ---------- */
+/* ---------- Theme shape and type, plus Midnight dark (also the no-JS default) ---------- */
 
 html {
   color-scheme: dark;
 
-  --font-display: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Big Caslon", "Hoefler Text", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --h-weight: 400;
   --h-style: normal;
-  --h-track: 0.01em;
-  --h-transform: none;
-  --h1-size: clamp(2.3rem, 1.5rem + 4vw, 4.25rem);
+  --h-track: 0;
+  --h1-size: clamp(2.5rem, 1.6rem + 4.6vw, 4.75rem);
 
-  --radius: 2px;
-  --btn-radius: 2px;
-  --btn-bg: transparent;
-  --btn-text: var(--accent);
-  --btn-transform: none;
-  --btn-track: 0;
+  --radius: 6px;
+  --btn-radius: 6px;
   --card-border: 1px solid var(--rule);
   --card-shadow: none;
   --header-rule: 1px solid var(--rule);
-  --hero-glow: none;
 
-  --bg: #15131c;
-  --surface: #1f1c29;
-  --text: #f3ecdd;
-  --muted: #c2b9a9;
-  --accent: #dcb765;
-  --on-accent: #15131c;
-  --ornament: #dcb765;
-  --rule: #3d384b;
-  --control: #8a829f;
-  --focus: #ffffff;
-
-  --art-bg: #231f30;
-  --art-1: #0e0c14;
-  --art-2: #4a4162;
-  --art-3: #6b6088;
-  --art-accent: #dcb765;
-}
-
-html[data-style="marquee"][data-theme="light"] {
-  color-scheme: light;
-  --bg: #f7f2e7;
-  --surface: #fffdf8;
-  --text: #1d1826;
-  --muted: #554d5e;
-  --accent: #765510;
-  --on-accent: #ffffff;
-  --ornament: #b48a2e;
-  --rule: #d9d0bf;
-  --control: #857b8c;
-  --focus: #1d1826;
-
-  --art-bg: #ebe3d3;
-  --art-1: #2c2440;
-  --art-2: #8f84a6;
-  --art-3: #c9c0d6;
-  --art-accent: #c9a04a;
-}
-
-/* ---------- Velvet: curtain red, italic serif, framed hero ---------- */
-
-html[data-style="velvet"] {
-  --font-display: Baskerville, "Hoefler Text", "Baskerville Old Face", "Libre Baskerville", Georgia, serif;
-  --font-body: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-  --h-style: italic;
-  --h-track: 0;
-  --btn-bg: var(--accent);
-  --btn-text: var(--on-accent);
-}
-
-html[data-style="velvet"][data-theme="dark"] {
-  --bg: #240d12;
-  --surface: #32151a;
-  --text: #f6eadb;
-  --muted: #d6c2b3;
-  --accent: #e2bd72;
-  --on-accent: #240d12;
-  --ornament: #e2bd72;
-  --rule: #54272e;
-  --control: #a98385;
-
-  --art-bg: #32151a;
-  --art-1: #150609;
-  --art-2: #6b3640;
-  --art-3: #8d5560;
-  --art-accent: #e2bd72;
-}
-
-html[data-style="velvet"][data-theme="light"] {
-  color-scheme: light;
-  --bg: #f8efe6;
-  --surface: #fffaf4;
-  --text: #2a1215;
-  --muted: #5e4649;
-  --accent: #8a1f2b;
-  --on-accent: #ffffff;
-  --ornament: #b48a2e;
-  --rule: #e2d1c4;
-  --control: #8f7577;
-  --focus: #2a1215;
-
-  --art-bg: #f0e0d4;
-  --art-1: #5c1620;
-  --art-2: #b57f84;
-  --art-3: #dcbdb9;
-  --art-accent: #c9a04a;
-}
-
-/* ---------- Deco: ink green and brass, geometric capitals ---------- */
-
-html[data-style="deco"] {
-  --font-display: Futura, "Century Gothic", "Avenir Next", "Gill Sans", "Segoe UI", sans-serif;
-  --font-body: "Avenir Next", Avenir, "Gill Sans", "Segoe UI", system-ui, sans-serif;
-  --h-weight: 500;
-  --h-track: 0.1em;
-  --h-transform: uppercase;
-  --h1-size: clamp(1.8rem, 1.2rem + 3vw, 3.3rem);
-  --radius: 0px;
-  --btn-radius: 0px;
-  --btn-transform: uppercase;
-  --btn-track: 0.1em;
-}
-
-html[data-style="deco"][data-theme="dark"] {
-  --bg: #0e1a1a;
-  --surface: #152524;
-  --text: #f0ece0;
-  --muted: #bcc5bd;
-  --accent: #d4b36a;
-  --on-accent: #0e1a1a;
-  --ornament: #d4b36a;
-  --rule: #2c4240;
-  --control: #7b918c;
-
-  --art-bg: #152524;
-  --art-1: #071010;
-  --art-2: #2f5650;
-  --art-3: #4d7a72;
-  --art-accent: #d4b36a;
-}
-
-html[data-style="deco"][data-theme="light"] {
-  color-scheme: light;
-  --bg: #f3f1e7;
-  --surface: #fdfcf6;
-  --text: #10211f;
-  --muted: #46564f;
-  --accent: #1f5a4f;
-  --on-accent: #ffffff;
-  --ornament: #a98632;
-  --rule: #d3d6c8;
-  --control: #73857d;
-  --focus: #10211f;
-
-  --art-bg: #e4e6d8;
-  --art-1: #1f5a4f;
-  --art-2: #6f9a8c;
-  --art-3: #b4cbbf;
-  --art-accent: #c9a04a;
-}
-
-/* ---------- Spotlight: midnight blue, a soft pool of light, larger type ---------- */
-
-html[data-style="spotlight"] {
-  --font-display: "Big Caslon", "Hoefler Text", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-  --h-track: 0;
-  --h1-size: clamp(2.5rem, 1.6rem + 4.6vw, 4.75rem);
-  --radius: 6px;
-  --btn-radius: 6px;
-  --btn-bg: var(--accent);
-  --btn-text: var(--on-accent);
-}
-
-html[data-style="spotlight"][data-theme="dark"] {
   --bg: #0f1524;
   --surface: #182036;
   --text: #eef0f5;
@@ -191,7 +33,8 @@ html[data-style="spotlight"][data-theme="dark"] {
   --ornament: #f0c38a;
   --rule: #2c3654;
   --control: #7f8aa8;
-  --hero-glow: radial-gradient(ellipse 60% 75% at 50% 0%, rgba(240, 195, 138, 0.17), transparent 70%);
+  --focus: #ffffff;
+  --glow: rgba(240, 195, 138, 0.17);
 
   --art-bg: #182036;
   --art-1: #070b16;
@@ -200,7 +43,9 @@ html[data-style="spotlight"][data-theme="dark"] {
   --art-accent: #f0c38a;
 }
 
-html[data-style="spotlight"][data-theme="light"] {
+/* ---------- Midnight: blue and apricot gold ---------- */
+
+html[data-palette="midnight"][data-theme="light"] {
   color-scheme: light;
   --bg: #f4f5f8;
   --surface: #ffffff;
@@ -212,7 +57,7 @@ html[data-style="spotlight"][data-theme="light"] {
   --rule: #d5d9e4;
   --control: #77809a;
   --focus: #131a2c;
-  --hero-glow: radial-gradient(ellipse 60% 75% at 50% 0%, rgba(240, 195, 138, 0.4), transparent 70%);
+  --glow: rgba(240, 195, 138, 0.4);
 
   --art-bg: #e3e7f0;
   --art-1: #1d3a7a;
@@ -221,13 +66,181 @@ html[data-style="spotlight"][data-theme="light"] {
   --art-accent: #e0a552;
 }
 
+/* ---------- Evergreen: ink green and brass ---------- */
+
+html[data-palette="evergreen"][data-theme="dark"] {
+  --bg: #0e1a1a;
+  --surface: #152524;
+  --text: #f0ece0;
+  --muted: #bcc5bd;
+  --accent: #d4b36a;
+  --on-accent: #0e1a1a;
+  --ornament: #d4b36a;
+  --rule: #2c4240;
+  --control: #7b918c;
+  --glow: rgba(212, 179, 106, 0.15);
+
+  --art-bg: #152524;
+  --art-1: #071010;
+  --art-2: #2f5650;
+  --art-3: #4d7a72;
+  --art-accent: #d4b36a;
+}
+
+html[data-palette="evergreen"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f1e7;
+  --surface: #fdfcf6;
+  --text: #10211f;
+  --muted: #46564f;
+  --accent: #1f5a4f;
+  --on-accent: #ffffff;
+  --ornament: #a98632;
+  --rule: #d3d6c8;
+  --control: #73857d;
+  --focus: #10211f;
+  --glow: rgba(201, 160, 74, 0.28);
+
+  --art-bg: #e4e6d8;
+  --art-1: #1f5a4f;
+  --art-2: #6f9a8c;
+  --art-3: #b4cbbf;
+  --art-accent: #c9a04a;
+}
+
+/* ---------- Aubergine: plum and gold ---------- */
+
+html[data-palette="aubergine"][data-theme="dark"] {
+  --bg: #1b1526;
+  --surface: #261e35;
+  --text: #f3ecdd;
+  --muted: #c8beb0;
+  --accent: #dcb765;
+  --on-accent: #1b1526;
+  --ornament: #dcb765;
+  --rule: #423857;
+  --control: #9086a8;
+  --glow: rgba(220, 183, 101, 0.15);
+
+  --art-bg: #2a2140;
+  --art-1: #100c18;
+  --art-2: #51466e;
+  --art-3: #74688f;
+  --art-accent: #dcb765;
+}
+
+html[data-palette="aubergine"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f2e7;
+  --surface: #fffdf8;
+  --text: #1d1826;
+  --muted: #554d5e;
+  --accent: #4b2e63;
+  --on-accent: #ffffff;
+  --ornament: #b48a2e;
+  --rule: #d9d0bf;
+  --control: #857b8c;
+  --focus: #1d1826;
+  --glow: rgba(201, 160, 74, 0.3);
+
+  --art-bg: #ebe3d3;
+  --art-1: #4b2e63;
+  --art-2: #8f84a6;
+  --art-3: #c9c0d6;
+  --art-accent: #c9a04a;
+}
+
+/* ---------- Garnet: curtain red and gold ---------- */
+
+html[data-palette="garnet"][data-theme="dark"] {
+  --bg: #240d12;
+  --surface: #32151a;
+  --text: #f6eadb;
+  --muted: #d6c2b3;
+  --accent: #e2bd72;
+  --on-accent: #240d12;
+  --ornament: #e2bd72;
+  --rule: #54272e;
+  --control: #a98385;
+  --glow: rgba(226, 189, 114, 0.15);
+
+  --art-bg: #32151a;
+  --art-1: #150609;
+  --art-2: #6b3640;
+  --art-3: #8d5560;
+  --art-accent: #e2bd72;
+}
+
+html[data-palette="garnet"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8efe6;
+  --surface: #fffaf4;
+  --text: #2a1215;
+  --muted: #5e4649;
+  --accent: #8a1f2b;
+  --on-accent: #ffffff;
+  --ornament: #b48a2e;
+  --rule: #e2d1c4;
+  --control: #8f7577;
+  --focus: #2a1215;
+  --glow: rgba(201, 160, 74, 0.3);
+
+  --art-bg: #f0e0d4;
+  --art-1: #5c1620;
+  --art-2: #b57f84;
+  --art-3: #dcbdb9;
+  --art-accent: #c9a04a;
+}
+
+/* ---------- Charcoal: black and champagne ---------- */
+
+html[data-palette="charcoal"][data-theme="dark"] {
+  --bg: #171614;
+  --surface: #22201d;
+  --text: #f2eee6;
+  --muted: #c3bdb1;
+  --accent: #e3cfa0;
+  --on-accent: #171614;
+  --ornament: #e3cfa0;
+  --rule: #3b3833;
+  --control: #8c877d;
+  --glow: rgba(227, 207, 160, 0.13);
+
+  --art-bg: #22201d;
+  --art-1: #0b0a09;
+  --art-2: #4a463f;
+  --art-3: #6e695f;
+  --art-accent: #e3cfa0;
+}
+
+html[data-palette="charcoal"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --text: #1b1a17;
+  --muted: #55524b;
+  --accent: #6f5113;
+  --on-accent: #ffffff;
+  --ornament: #b48a2e;
+  --rule: #dad6cc;
+  --control: #85817a;
+  --focus: #1b1a17;
+  --glow: rgba(201, 160, 74, 0.25);
+
+  --art-bg: #e9e5dc;
+  --art-1: #2b2925;
+  --art-2: #8f897c;
+  --art-3: #c7c1b4;
+  --art-accent: #c9a04a;
+}
+
 /* ---------- Display options ---------- */
 
 html[data-text="lg"] { font-size: 112.5%; }
 html[data-text="xl"] { font-size: 125%; }
 html[data-text="xxl"] { font-size: 150%; }
 
-/* High contrast: one dark and one light palette; each look keeps its own light accent. */
+/* High contrast: one dark and one light side; each palette keeps its own light accent. */
 html[data-theme="dark"][data-contrast="high"] {
   --bg: #000000;
   --surface: #000000;
@@ -239,7 +252,7 @@ html[data-theme="dark"][data-contrast="high"] {
   --rule: #ffffff;
   --control: #ffffff;
   --focus: #ffffff;
-  --hero-glow: none;
+  --glow: transparent;
   --art-bg: #000000;
   --art-1: #ffffff;
   --art-2: #a0a0a0;
@@ -252,23 +265,24 @@ html[data-theme="light"][data-contrast="high"] {
   --surface: #ffffff;
   --text: #000000;
   --muted: #000000;
-  --accent: #5a3d00;
+  --accent: #0f2a66;
   --on-accent: #ffffff;
-  --ornament: #5a3d00;
+  --ornament: #0f2a66;
   --rule: #000000;
   --control: #000000;
   --focus: #000000;
-  --hero-glow: none;
+  --glow: transparent;
   --art-bg: #ffffff;
   --art-1: #000000;
   --art-2: #6b6b6b;
   --art-3: #b5b5b5;
-  --art-accent: #5a3d00;
+  --art-accent: #0f2a66;
 }
 
-html[data-style="velvet"][data-theme="light"][data-contrast="high"] { --accent: #6d0f1a; --ornament: #6d0f1a; --art-accent: #6d0f1a; }
-html[data-style="deco"][data-theme="light"][data-contrast="high"] { --accent: #003f37; --ornament: #003f37; --art-accent: #003f37; }
-html[data-style="spotlight"][data-theme="light"][data-contrast="high"] { --accent: #0f2a66; --ornament: #0f2a66; --art-accent: #0f2a66; }
+html[data-palette="evergreen"][data-theme="light"][data-contrast="high"] { --accent: #003f37; --ornament: #003f37; --art-accent: #003f37; }
+html[data-palette="aubergine"][data-theme="light"][data-contrast="high"] { --accent: #3a1a57; --ornament: #3a1a57; --art-accent: #3a1a57; }
+html[data-palette="garnet"][data-theme="light"][data-contrast="high"] { --accent: #6d0f1a; --ornament: #6d0f1a; --art-accent: #6d0f1a; }
+html[data-palette="charcoal"][data-theme="light"][data-contrast="high"] { --accent: #4a3300; --ornament: #4a3300; --art-accent: #4a3300; }
 
 html[data-contrast="high"] {
   --card-border: 2px solid var(--rule);
@@ -282,10 +296,7 @@ html[data-font="plain"] {
   --h-weight: 700;
   --h-style: normal;
   --h-track: 0;
-  --h-transform: none;
   --h1-size: clamp(2rem, 1.4rem + 3.4vw, 3.6rem);
-  --btn-transform: none;
-  --btn-track: 0;
 }
 
 html[data-font="plain"] body {
@@ -324,7 +335,6 @@ h3 {
   font-weight: var(--h-weight);
   font-style: var(--h-style);
   letter-spacing: var(--h-track);
-  text-transform: var(--h-transform);
   line-height: 1.12;
   margin: 0 0 0.5em;
   text-wrap: balance;
@@ -334,12 +344,6 @@ h3 {
 h1 { font-size: var(--h1-size); }
 h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); }
 h3 { font-size: 1.35rem; }
-
-html[data-style="deco"] h1,
-html[data-style="deco"] h2,
-html[data-style="deco"] h3 { line-height: 1.25; }
-
-html[data-style="deco"] h2 { font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.8rem); }
 
 p { margin: 0 0 1em; }
 
@@ -423,20 +427,18 @@ html[data-font="plain"] .eyebrow {
   padding: 0.7rem 1.4rem;
   border: 2px solid var(--accent);
   border-radius: var(--btn-radius);
-  background: var(--btn-bg);
-  color: var(--btn-text);
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   font-weight: 700;
-  letter-spacing: var(--btn-track);
-  text-transform: var(--btn-transform);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .btn:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: transparent;
+  color: var(--text);
   text-decoration: underline;
 }
 
@@ -493,7 +495,6 @@ html[data-font="plain"] .eyebrow {
   font-weight: var(--h-weight);
   font-style: var(--h-style);
   letter-spacing: var(--h-track);
-  text-transform: var(--h-transform);
   font-size: 1.6rem;
   line-height: 1.1;
 }
@@ -504,19 +505,6 @@ html[data-font="plain"] .eyebrow {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-html[data-style="marquee"] .wordmark-main {
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 1.3rem;
-}
-
-html[data-style="velvet"] .wordmark-main { font-size: 1.75rem; }
-
-html[data-style="deco"] .wordmark-main {
-  letter-spacing: 0.16em;
-  font-size: 1.1rem;
 }
 
 html[data-font="plain"] .wordmark-main,
@@ -653,8 +641,8 @@ html[data-links="underline"] .card-title a {
 
 .choice-face {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
   min-height: 2.75rem;
   padding: 0.4rem 0.85rem;
   border: 2px solid var(--control);
@@ -662,6 +650,27 @@ html[data-links="underline"] .card-title a {
   font-weight: 700;
   line-height: 1.25;
 }
+
+.choice-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Palette swatch: the palette's own hue beside its metal, whatever the page is showing. */
+.swatch {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw-a) 50%, var(--sw-b) 50%);
+}
+
+.swatch[data-swatch="midnight"] { --sw-a: #1d3a7a; --sw-b: #f0c38a; }
+.swatch[data-swatch="evergreen"] { --sw-a: #1f5a4f; --sw-b: #d4b36a; }
+.swatch[data-swatch="aubergine"] { --sw-a: #4b2e63; --sw-b: #dcb765; }
+.swatch[data-swatch="garnet"] { --sw-a: #8a1f2b; --sw-b: #e2bd72; }
+.swatch[data-swatch="charcoal"] { --sw-a: #2b2925; --sw-b: #e3cfa0; }
 
 .choice-note {
   color: var(--muted);
@@ -724,18 +733,12 @@ html[data-links="underline"] .card-title a {
 
 .prose { max-width: 40rem; }
 
-html[data-style="velvet"] .section-head,
-html[data-style="deco"] .section-head { text-align: center; }
-
-html[data-style="velvet"] .prose-center,
-html[data-style="deco"] .prose-center { margin-inline: auto; }
-
 /* ---------- Hero ---------- */
 
 .hero {
   position: relative;
   padding-block: clamp(3rem, 10vw, 7rem);
-  background-image: var(--hero-glow);
+  background-image: radial-gradient(ellipse 60% 75% at 50% 0%, var(--glow), transparent 70%);
   text-align: center;
 }
 
@@ -748,53 +751,6 @@ html[data-style="deco"] .prose-center { margin-inline: auto; }
   justify-content: center;
   margin-top: 2rem;
 }
-
-/* The strip above and below the hero: bulbs for Marquee, speed lines for Deco. */
-.bulbs { display: none; }
-
-html[data-style="marquee"] .bulbs {
-  display: block;
-  height: 0.6rem;
-  background-image: radial-gradient(circle, var(--ornament) 0, var(--ornament) 0.15rem, transparent 0.19rem);
-  background-size: 1.6rem 0.6rem;
-  background-position: center;
-  background-repeat: repeat-x;
-}
-
-html[data-style="deco"] .bulbs {
-  display: block;
-  height: 9px;
-  background-image:
-    linear-gradient(var(--ornament), var(--ornament)),
-    linear-gradient(var(--ornament), var(--ornament)),
-    linear-gradient(var(--ornament), var(--ornament));
-  background-size: 100% 1px;
-  background-position: 0 0, 0 4px, 0 8px;
-  background-repeat: no-repeat;
-}
-
-html[data-style="deco"] .hero h1::after {
-  content: "";
-  display: block;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin: 1.75rem auto 0;
-  background: var(--ornament);
-  transform: rotate(45deg);
-}
-
-/* Velvet: a fine double line around the hero, like a proscenium. */
-html[data-style="velvet"] .hero::before {
-  content: "";
-  position: absolute;
-  inset: 1rem clamp(1rem, 4vw, 2.5rem);
-  border: 1px solid var(--ornament);
-  outline: 1px solid var(--ornament);
-  outline-offset: -7px;
-  pointer-events: none;
-}
-
-html[data-style="velvet"] .hero .wrap { padding-inline: clamp(2.25rem, 9vw, 5rem); }
 
 /* ---------- Production cards ---------- */
 
@@ -843,8 +799,6 @@ html[data-style="velvet"] .hero .wrap { padding-inline: clamp(2.25rem, 9vw, 5rem
   margin-bottom: 0.6rem;
   font-size: 1.75rem;
 }
-
-html[data-style="deco"] .card-title { font-size: 1.3rem; }
 
 .card-title a {
   color: var(--text);
@@ -946,8 +900,6 @@ html[data-style="deco"] .card-title { font-size: 1.3rem; }
 }
 
 .details h2 { font-size: 1.5rem; }
-
-html[data-style="deco"] .details h2 { font-size: 1.25rem; }
 
 .details dl { margin: 0; }
 
